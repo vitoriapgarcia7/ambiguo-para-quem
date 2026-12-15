@@ -14,6 +14,17 @@ Planilha de análise do estudo e cópias em CSV das suas abas, para ler direto n
 
 - **Condição humana:** o requisito é ambíguo quando **5 ou mais dos 9** revisores marcaram Sim.
 - **Condição LLM:** o requisito é ambíguo quando **2 ou mais das 3** execuções marcaram Sim.
+- **Tipo mais frequente:** o tipo indicado pelo maior número de revisores (ou execuções) que apontaram ambiguidade. Em caso de empate, registra-se `Empate`, e o requisito não conta como "mesmo tipo" (é o caso do REQ-03 na condição humana).
 - Não houve gabarito: as duas condições foram tratadas como leituras independentes.
 
 As fórmulas da planilha recalculam a partir das respostas. Os trechos, as questões e a correspondência foram classificados manualmente pelas autoras.
+
+## Onde cada aba aparece no artigo
+
+| Aba ou arquivo | Tabela do artigo |
+|---|---|
+| Respostas humanas, Execuções LLM e colunas B a E de Análise por requisito | Tabela 3 |
+| Colunas Correspondem, Grupo e Justificativa de Análise por requisito | Tabela 4 |
+| Colunas F, G e H de Análise por requisito | Tabela 5 |
+| Concordância | Tabela 6 |
+| Estabilidade (Execuções LLM) | Tabela 7 |

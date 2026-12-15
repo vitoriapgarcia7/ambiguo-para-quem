@@ -9,6 +9,7 @@
     {"name": "Garcia, Vitória", "affiliation": "Universidade Federal do Pampa"}
   ],
   "keywords": ["engenharia de requisitos", "ambiguidade", "grandes modelos de linguagem", "verificação e validação"],
+  "version": "1.2.0",
   "license": "cc-by-4.0",
   "language": "por"
 }

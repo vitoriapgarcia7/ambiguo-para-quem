@@ -12,9 +12,9 @@ Entradas:
     analise/execucoes_llm.csv                 Sim/Não das 3 execuções da LLM
 
 Saídas (impressas na tela):
-    Tabela 2  contagens e veredito por requisito e por condição
-    Tabela 4  concordância observada, esperada e kappa de Cohen (humanos x LLM)
-    Tabela 6  kappa de Fleiss, concordância individual com a LLM e a análise de
+    Tabela 3  contagens e veredito por requisito e por condição
+    Tabela 6  concordância observada, esperada e kappa de Cohen (humanos x LLM)
+    Tabela 8  kappa de Fleiss, concordância individual com a LLM e a análise de
               sensibilidade sem os integrantes do grupo
 """
 import argparse
@@ -79,7 +79,7 @@ def main():
     veredito_llm = [1 if sum(llm[r]) >= 2 else 0 for r in reqs]
     nome = {1: "Sim", 0: "Não"}
 
-    print("TABELA 2: veredito por requisito e condição")
+    print("TABELA 3: veredito por requisito e condição")
     print("REQ     Sim humanos(de 9)  Humano  Sim LLM(de 3)  LLM")
     veredito_h = []
     for r, linha in zip(reqs, m):
@@ -89,12 +89,12 @@ def main():
         print(f"{r}  {s:>10}          {nome[v]:<6}  {sum(llm[r]):>8}       {nome[veredito_llm[reqs.index(r)]]}")
 
     po, pe, k = cohen(veredito_h, veredito_llm)
-    print("\nTABELA 4: humanos (>=5 de 9) x LLM (>=2 de 3)")
+    print("\nTABELA 6: humanos (>=5 de 9) x LLM (>=2 de 3)")
     print(f"  concordância observada = {po:.2f}   esperada = {pe:.2f}   kappa de Cohen = {k:.2f}")
 
     po_f, pe_f, k_f = fleiss(m)
     ind = [sum(m[i][j] == veredito_llm[i] for i in range(len(reqs))) for j in range(len(revs))]
-    print("\nTABELA 6: nove revisores")
+    print("\nTABELA 8: nove revisores")
     print(f"  kappa de Fleiss = {k_f:.2f}  (Po = {po_f:.2f}, Pe = {pe_f:.2f})")
     print(f"  veredito individual igual ao da LLM: {sum(ind)}/{len(reqs) * len(revs)}"
           f" ({100 * sum(ind) / (len(reqs) * len(revs)):.1f}%)")
@@ -105,7 +105,7 @@ def main():
     corte = len(idx_e) // 2 + 1  # mais da metade
     v_ext = [1 if sum(l) >= corte else 0 for l in ext]
     ind_e = sum(ind[j] for j in idx_e)
-    print(f"\nTABELA 6: seis externos (sem {', '.join(grupo)}); ambíguo se >= {corte} de {len(idx_e)}")
+    print(f"\nTABELA 8: seis externos (sem {', '.join(grupo)}); ambíguo se >= {corte} de {len(idx_e)}")
     print(f"  kappa de Fleiss = {k_ext:.2f}")
     print(f"  veredito individual igual ao da LLM: {ind_e}/{len(reqs) * len(idx_e)}"
           f" ({100 * ind_e / (len(reqs) * len(idx_e)):.1f}%)")

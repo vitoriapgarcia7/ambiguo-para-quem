@@ -9,7 +9,7 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24427857.svg)](https://doi.org/10.5281/zenodo.24427857)
 
 > [!NOTE]
-> **Artigo:** PDF final disponível na versão de dezembro de 2026 · **DOI:** [10.5281/zenodo.24427857](https://doi.org/10.5281/zenodo.24427857)
+> **Artigo:** [PDF final em `artigo/`](artigo/) · **Versão entregue:** v1.2.0 (14/12/2026) · **DOI (todas as versões):** [10.5281/zenodo.24427857](https://doi.org/10.5281/zenodo.24427857)
 
 ---
 
@@ -26,6 +26,7 @@
 | Refazer a análise e o kappa | [📊 analise/](analise/) |
 | Recalcular as tabelas do artigo | [🔁 Como reproduzir](#reproduzir) |
 | Saber qual arquivo gera qual tabela | [🗺️ Mapa para o artigo](#mapa) |
+| Ver o checklist de relato de estudo com LLM | [✅ checklist/](checklist/checklist_relato_llm.md) |
 | Saber como citar | [📌 Como citar](#como-citar) |
 
 ---
@@ -58,12 +59,12 @@
 <a id="resumo"></a>
 ## 📝 Resumo
 
-A identificação de ambiguidades em requisitos de software em linguagem natural é essencial para prevenir defeitos, sendo tradicionalmente realizada por revisões humanas. Este estudo investiga em que medida a revisão humana e uma LLM concordam e divergem na identificação de ambiguidades em requisitos de software já existentes. Para isso, oito requisitos do corpus PURE foram avaliados por nove revisores humanos e por três execuções do ChatGPT, comparando-se os resultados pelo kappa de Cohen, pelo kappa de Fleiss e pela análise qualitativa dos apontamentos. O kappa de Cohen entre as condições agregadas atingiu 1,00, enquanto o kappa de Fleiss entre os revisores individuais foi de aproximadamente 0,06, com correspondência coincidente das justificativas em dois requisitos e parcial em cinco. O tamanho reduzido da amostra, o efeito de prevalência e a presença de integrantes do grupo entre os revisores limitam a generalização e exigem validação humana no uso de LLMs para leitura crítica.
+A identificação de ambiguidades em requisitos de software em linguagem natural é essencial para prevenir defeitos, sendo tradicionalmente realizada por revisões humanas. Este estudo investiga em que medida a revisão humana e uma LLM concordam e divergem na identificação de ambiguidades em requisitos de software já existentes. Para isso, oito requisitos do corpus PURE foram avaliados por nove revisores humanos e por três execuções do ChatGPT, comparando-se os resultados pelo kappa de Cohen, pelo kappa de Fleiss e pela análise qualitativa dos apontamentos. Os vereditos agregados coincidiram nos oito requisitos, sete deles ambíguos nas duas condições (kappa de Cohen de 1,00), mas o kappa de Fleiss entre os nove revisores foi de aproximadamente 0,06, e o kappa de Cohen caiu para 0,09 quando as três integrantes do grupo foram retiradas dos revisores. As justificativas coincidiram por completo em dois requisitos e em parte em cinco. O tamanho reduzido da amostra, o efeito de prevalência e a presença de integrantes do grupo entre os revisores limitam a generalização e exigem validação humana no uso de LLMs para leitura crítica.
 
 <details>
 <summary>🇬🇧 <strong>Abstract</strong> (clique para abrir)</summary>
 
-Identifying ambiguities in natural language software requirements is essential to prevent defects, a task traditionally performed through human reviews. This study investigates the extent to which human review and an LLM agree and diverge in identifying ambiguities in existing software requirements. To this end, eight requirements from the PURE corpus were evaluated by nine human reviewers and three executions of ChatGPT, comparing results via Cohen's kappa, Fleiss' kappa, and qualitative analysis of findings. Cohen's kappa between aggregated conditions reached 1.00, while Fleiss' kappa among individual reviewers was approximately 0.06, with matching justification match in two requirements and partial match in five. The small sample size, prevalence effect, and non-independent group members limit generalizability and require human validation when using LLMs for critical reading.
+Identifying ambiguities in natural language software requirements is essential to prevent defects, a task traditionally performed through human reviews. This study investigates the extent to which human review and an LLM agree and diverge in identifying ambiguities in existing software requirements. To this end, eight requirements from the PURE corpus were evaluated by nine human reviewers and three executions of ChatGPT, comparing results via Cohen’s kappa, Fleiss’ kappa, and qualitative analysis of findings. The aggregated verdicts agreed on all eight requirements, seven of them ambiguous in both conditions (Cohen’s kappa of 1.00), but Fleiss’ kappa among the nine reviewers was approximately 0.06, and Cohen’s kappa dropped to 0.09 when the three group members were removed from the reviewers. The justifications coincided completely in two requirements and partially in five. The small sample, the prevalence effect, and the presence of group members among the reviewers limit generalization and require human validation when using LLMs for critical reading.
 
 </details>
 
@@ -83,7 +84,8 @@ Identifying ambiguities in natural language software requirements is essential t
 | 👥 `respostas_humanas/` | Respostas dos revisores, anonimizadas, e dicionário de dados | [respostas_humanas.csv](respostas_humanas/respostas_humanas.csv) · [dicionario_de_dados.md](respostas_humanas/dicionario_de_dados.md) |
 | 🧾 `selecao_requisitos/` | Requisitos com "shall" de cada documento, em ordem, com os selecionados destacados | [selecao_requisitos.csv](selecao_requisitos/selecao_requisitos.csv) · [selecao_requisitos.xlsx](selecao_requisitos/selecao_requisitos.xlsx) · [leiame](selecao_requisitos/LEIAME.md) |
 | 📊 `analise/` | Planilha de análise e cópias em CSV (regras de agregação, kappa, estabilidade, análise por requisito) | [README](analise/README.md) · [planilha_de_analise.xlsx](analise/planilha_de_analise.xlsx) |
-| 🐍 `scripts/` | Script que recalcula as tabelas de concordância do artigo | [calcular_concordancia.py](scripts/calcular_concordancia.py) |
+| 🐍 `scripts/` | Script que recalcula as Tabelas 3, 6 e 8 do artigo | [calcular_concordancia.py](scripts/calcular_concordancia.py) |
+| ✅ `checklist/` | Checklist de relato de estudo com LLM, aplicado a este estudo | [checklist_relato_llm.md](checklist/checklist_relato_llm.md) |
 
 ---
 
@@ -108,7 +110,7 @@ Identifying ambiguities in natural language software requirements is essential t
 <a id="reproduzir"></a>
 ## 🔁 Como reproduzir a análise
 
-Os números das tabelas de contagem, de concordância e de sensibilidade do artigo saem de um script que usa **só a biblioteca padrão do Python** (3.8 ou mais novo, sem instalar nada). Leva menos de 1 segundo.
+Os números das Tabelas 3, 6 e 8 do artigo (contagem por requisito, concordância e sensibilidade) saem de um script que usa **só a biblioteca padrão do Python** (3.8 ou mais novo, sem instalar nada). Leva menos de 1 segundo.
 
 ```bash
 git clone https://github.com/vitoriapgarcia7/ambiguo-para-quem.git
@@ -127,15 +129,23 @@ Qual arquivo gera qual tabela:
 
 | No artigo | Arquivo | Como |
 |---|---|---|
-| Tabela 2 (Sim por requisito e condição) | [`respostas_humanas.csv`](respostas_humanas/respostas_humanas.csv) e [`execucoes_llm.csv`](analise/execucoes_llm.csv) | `python scripts/calcular_concordancia.py` |
-| Tabela 3 (tipos de ambiguidade) | [`analise_por_requisito.csv`](analise/analise_por_requisito.csv) | classificação manual das autoras |
-| Tabela 4 (concordância e kappa de Cohen) | [`concordancia.csv`](analise/concordancia.csv) | o mesmo script confere o resultado |
-| Tabela 5 (estabilidade das 3 execuções) | [`execucoes_llm.csv`](analise/execucoes_llm.csv) | leitura direta |
-| Tabela de sensibilidade (Fleiss e sem os integrantes) | [`respostas_humanas.csv`](respostas_humanas/respostas_humanas.csv) | `python scripts/calcular_concordancia.py` |
-| Tabela dos três grupos | [`analise_por_requisito.csv`](analise/analise_por_requisito.csv) | classificação manual das autoras |
+| Tabela 1 (requisitos selecionados) | [`selecao_requisitos.csv`](selecao_requisitos/selecao_requisitos.csv) | leitura direta |
+| Tabela 2 (mudanças em relação ao plano) | sem arquivo gerador | registro de decisões das autoras, com datas (Subseção 4.9 do artigo) |
+| Tabela 3 (Sim por requisito e condição) | [`respostas_humanas.csv`](respostas_humanas/respostas_humanas.csv) e [`execucoes_llm.csv`](analise/execucoes_llm.csv) | `python scripts/calcular_concordancia.py` (bloco TABELA 3) |
+| Tabela 4 (grupo de cada requisito: ambos, parcial, exclusivo) | [`analise_por_requisito.csv`](analise/analise_por_requisito.csv) | classificação manual das autoras |
+| Tabela 5 (tipos predominantes de ambiguidade) | [`analise_por_requisito.csv`](analise/analise_por_requisito.csv) (colunas de tipo) e [`execucoes_llm.csv`](analise/execucoes_llm.csv) | leitura direta; o tipo mais frequente é contado a partir das respostas |
+| Tabela 6 (concordância e kappa de Cohen) | [`concordancia.csv`](analise/concordancia.csv) | `python scripts/calcular_concordancia.py` (bloco TABELA 6) |
+| Tabela 7 (estabilidade das 3 execuções) | [`execucoes_llm.csv`](analise/execucoes_llm.csv) | leitura direta |
+| Tabela 8 (Fleiss, concordância individual e sensibilidade) | [`respostas_humanas.csv`](respostas_humanas/respostas_humanas.csv) | `python scripts/calcular_concordancia.py` (blocos TABELA 8) |
 
-> [!NOTE]
-> Confira os números das tabelas no PDF final: eles podem mudar de posição na versão de dezembro.
+<a id="versoes"></a>
+## 🏷️ Versões
+
+| Versão | Data | O que mudou |
+|---|---|---|
+| v1.0.0 | 21/11/2026 | primeira versão do material de replicação |
+| v1.1.0 | 22/11/2026 | script de concordância, mapa para o artigo e licença MIT |
+| **v1.2.0** | 14/12/2026 | **versão entregue com o artigo final**: planilha e CSV de análise corrigidos (tipo predominante do REQ-03 e do REQ-05), numeração das tabelas alinhada ao artigo, resumo atualizado, checklist de relato e PDF final |
 
 ## 🗃️ De onde vêm os dados
 
